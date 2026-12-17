@@ -30,3 +30,12 @@ resource "aws_subnet" "lab" {
     Name = "${var.project_name}-subnet"
   }
 }
+resource "aws_instance" "lab" {
+  ami           = "ami-0d5994d8bd96ddfb9"
+  instance_type = var.instance_type
+  subnet_id     = aws_subnet.lab.id
+
+  tags = {
+    Name = "${var.project_name}-instance"
+  }
+}

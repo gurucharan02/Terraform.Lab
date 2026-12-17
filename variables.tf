@@ -21,3 +21,8 @@ variable "project_name" {
   type        = string
   default     = "Terraform_Project"
 }
+variable "instance_type" {
+  description = "EC2 instance type"
+  type        = string
+  default     = "t8i.small"
+}

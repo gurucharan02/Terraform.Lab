@@ -17,3 +17,7 @@ output "project_name" {
   description = "Project name"
   value       = var.project_name
 }
+output "instance_id" {
+  description = "ID of the EC2 instance"
+  value       = aws_instance.lab.id
+}
