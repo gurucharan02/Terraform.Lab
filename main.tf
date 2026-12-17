@@ -1,3 +1,12 @@
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
 provider "aws" {
     region = var.aws_region
 }
@@ -20,7 +29,7 @@ resource "aws_s3_bucket" "Lab_Bucket" {
 
 resource "aws_s3_bucket_acl" "Lab_Bucket_ACL" {
     bucket = aws_s3_bucket.Lab_Bucket.id
-    acl    = "var.bucket_acl"  
+    acl    = var.bucket_acl  
 }   
 resource "aws_vpc" "Lab_VPC" {
     cidr_block = var.vpc_id

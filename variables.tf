@@ -28,7 +28,7 @@ variable "bucket_acl" {
   default     = "private"
 }
 variable "vpc_id" {
-  description = "The ID of the VPC"
+  description = "The CIDR block for the VPC"
   type        = string
   default     = "10.0.0.0/16"
 }
